@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="qobuzdlx.web is a self-hosted web app to search Qobuz and download your subscription's music into a tagged library. Rust + SvelteKit, one small Docker image (x86/ARM).">
+  <meta name="keywords" content="axum, docker, dockerfile, flac, hires, hires-audio, music, music-download, music-downloader, music-library, qobuz, qobuz-dl, qobuz-download, qobuz-downloader, rust, self-hosted, self-hosting, selfhosted, sveltekit, web-app">
+  <meta name="author" content="<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="qobuzdlx.web is a self-hosted web app to search Qobuz and download your subscription's music into a tagged library. Built with Rust and SvelteKit and shipped as one small Docker image for x86 and ARM.">
+<meta name="keywords" content="axum, docker, dockerfile, flac, hires, hires-audio, music, music-download, music-downloader, music-library, qobuz, qobuz-dl, qobuz-download, qobuz-downloader, rust, self-hosted, self-hosting, selfhosted, sveltekit, web-app">
+<meta name="author" content="qobuzdlx.web">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="qobuzdlx.web - Keep Your Qobuz Music Forever">
+<meta property="og:description" content="A self-hosted web app that lets you search Qobuz and download your subscription's music into a neatly tagged library. One small Docker image for x86 and ARM.">
+<meta property="og:url" content="https://github.com/Furkanpesen-wq/qobuzdlx.web/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="qobuzdlx.web - Keep Your Qobuz Music Forever">
+<meta name="twitter:description" content="Search Qobuz and download your subscription's music into a tagged library. Self-hosted, Docker-ready, x86 and ARM.">
+<title>qobuzdlx.web - Keep Your Qobuz Music Forever</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0;background:#f6f7fb;color:#1d2330;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased;}
+  a{color:#3b5bdb;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px;}
+  .hero{background:linear-gradient(135deg,#1b2140 0%,#2d3a86 55%,#4b2f7a 100%);color:#ffffff;padding:64px 0 72px;border-radius:0 0 28px 28px;}
+  .hero h1{font-size:2.4rem;line-height:1.2;margin:0 0 18px;letter-spacing:-0.5px;}
+  .hero p{font-size:1.12rem;color:#dfe3ff;margin:0 0 22px;max-width:660px;}
+  .btn{display:inline-block;background:linear-gradient(135deg,#ff7a59 0%,#ff4d6d 50%,#c2255c 100%);color:#ffffff;text-decoration:none;font-weight:700;font-size:1.08rem;padding:16px 34px;border-radius:14px;box-shadow:0 10px 24px rgba(194,37,92,0.35);transition:transform .15s ease,box-shadow .15s ease;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(194,37,92,0.45);}
+  .btn-note{display:block;margin-top:14px;font-size:.92rem;color:#c3c9ff;}
+  section{padding:44px 0;border-bottom:1px solid #e6e8f0;}
+  section:last-of-type{border-bottom:none;}
+  h2{font-size:1.6rem;margin:0 0 16px;letter-spacing:-0.3px;color:#151a26;}
+  h3{font-size:1.15rem;margin:26px 0 8px;color:#2b3244;}
+  p{margin:0 0 15px;}
+  ul,ol{margin:0 0 18px;padding-left:24px;}
+  li{margin-bottom:9px;}
+  .card{background:#ffffff;border-radius:16px;padding:24px 26px;box-shadow:0 4px 18px rgba(23,32,64,0.07);margin:0 0 18px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0 8px;}
+  .tile{background:#ffffff;border-radius:16px;padding:20px 22px;box-shadow:0 4px 18px rgba(23,32,64,0.07);}
+  .tile h3{margin-top:0;}
+  .step{display:flex;gap:16px;align-items:flex-start;background:#ffffff;border-radius:16px;padding:20px 22px;box-shadow:0 4px 18px rgba(23,32,64,0.07);margin-bottom:14px;}
+  .num{flex:0 0 36px;height:36px;width:36px;border-radius:50%;background:#3b5bdb;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+  .step p{margin:0;}
+  .step h3{margin:2px 0 6px;}
+  .cta{background:#ffffff;border-radius:20px;padding:32px;box-shadow:0 8px 28px rgba(23,32,64,0.10);text-align:center;margin:26px 0 6px;}
+  .cta p{max-width:560px;margin-left:auto;margin-right:auto;}
+  code{background:#eef0f8;color:#2b3244;padding:3px 7px;border-radius:6px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  pre{background:#161b2b;color:#e7ebff;padding:18px 20px;border-radius:14px;overflow-x:auto;font-size:.9rem;line-height:1.6;box-shadow:0 4px 18px rgba(23,32,64,0.12);}
+  pre code{background:none;color:inherit;padding:0;}
+  .note{background:#eef3ff;border-left:4px solid #3b5bdb;border-radius:10px;padding:16px 20px;margin:18px 0;font-size:.97rem;}
+  footer{padding:36px 0 56px;color:#66708c;font-size:.92rem;text-align:center;}
+  footer a{color:#3b5bdb;text-decoration:none;}
+  @media (max-width:600px){
+    .hero{padding:46px 0 54px;}
+    .hero h1{font-size:1.8rem;}
+    .hero p{font-size:1rem;}
+    .btn{display:block;text-align:center;padding:15px 20px;}
+    body{font-size:16px;}
+    h2{font-size:1.35rem;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>🎵 qobuzdlx.web - Keep Your Qobuz Music Forever</h1>
+    <p>A self-hosted web app that lets you search Qobuz and download the music from your own subscription into a clean, properly tagged library. It runs in your browser, installs in minutes, and lives on your own computer or home server.</p>
+    <a class="btn" href="https://github.com/Furkanpesen-wq/qobuzdlx.web/releases">⬇️ Get qobuzdlx.web</a>
+    <span class="btn-note">Visit this link to download the application.</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>🎧 What Is qobuzdlx.web?</h2>
+    <p>qobuzdlx.web is a small program that opens a private website on your own machine. You type the name of an artist, album or track into that website, and it finds the music on Qobuz. If the music is included in your Qobuz subscription, you can download it and keep it. Everything is stored on your own computer, in ordinary folders you can open, copy or back up like any other file.</p>
+    <p>Instead of a confusing command line, you get a friendly page in your web browser. Click, search, download. That is the whole idea.</p>
+    <div class="note">This tool is designed for people who already pay for a Qobuz subscription. It simply downloads the music your subscription already gives you access to, and puts it into a library you control.</div>
+  </section>
+
+  <section>
+    <h2>✨ Why People Like It</h2>
+    <div class="grid">
+      <div class="tile">
+        <h3>🔍 Search Without Leaving Home</h3>
+        <p>Search the Qobuz catalogue from a page that runs on your own device. No accounts to create, no third-party website in the middle.</p>
+      </div>
+      <div class="tile">
+        <h3>🏷️ Tags Done For You</h3>
+        <p>Downloaded files arrive with the artist, album, track title and cover art already filled in, so your music player shows everything correctly.</p>
+      </div>
+      <div class="tile">
+        <h3>💎 High Quality Audio</h3>
+        <p>Keep the quality your subscription provides, including high-resolution formats, as lossless files that stay on your disk.</p>
+      </div>
+      <div class="tile">
+        <h3>🐳 One Small Container</h3>
+        <p>The whole app ships as a single compact Docker image. No compiling, no dependency hunting, no mess on your system.</p>
+      </div>
+      <div class="tile">
+        <h3>💻 Runs Almost Anywhere</h3>
+        <p>Works on regular Intel and AMD computers as well as ARM devices such as a Raspberry Pi or an ARM-based NAS.</p>
+      </div>
+      <div class="tile">
+        <h3>📚 A Library You Own</h3>
+        <p>Your music is stored in normal folders. Move it, back it up, or point any player at it. Nothing is locked away.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📋 Before You Begin</h2>
+    <p>You do not need to know how to program. You only need three things ready:</p>
+    <ol>
+      <li><strong>A Windows computer</strong> with a reasonably modern version of Windows 10 or Windows 11.</li>
+      <li><strong>Docker Desktop for Windows.</strong> This is a free program that runs the qobuzdlx.web container for you. It is the same tool used by millions of people to run small self-hosted apps.</li>
+      <li><strong>Your Qobuz subscription details</strong>, so the app can search on your behalf.</li>
+    </ol>
+    <p>Plan for about fifteen minutes from start to finish. Most of that time is spent waiting for Docker Desktop to install.</p>
+  </section>
+
+  <section>
+    <h2>⬇️ Download and Setup on Windows</h2>
+    <p>The download page holds the current release of qobuzdlx.web. Open it with the button below.</p>
+    <div class="cta">
+      <p><strong>Visit this link to download the application.</strong></p>
+      <a class="btn" href="https://github.com/Furkanpesen-wq/qobuzdlx.web/releases">⬇️ Open the Download Page</a>
+    </div>
+    <p>Once the page is open, follow these steps in order. Take your time, there is nothing here that can break your computer.</p>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h3>Open the download page</h3>
+        <p>Click the button above. It takes you to the releases page for qobuzdlx.web, where the newest version is always listed at the top.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h3>Get the latest release</h3>
+        <p>On the releases page, look at the newest entry. Download the file attached to it. Save it somewhere easy to find, such as your Downloads folder or a new folder called <code>qobuzdlx</code> on your desktop.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h3>Install Docker Desktop</h3>
+        <p>If Docker Desktop is not on your computer yet, download it from the official Docker website and run the installer. Accept the default options and let it finish. When it asks you to restart, do so. Afterwards, start Docker Desktop from the Start menu and wait until it says it is running.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <h3>Create a folder for your music</h3>
+        <p>Make a folder where your downloaded music will live, for example <code>C:\Music\Qobuz</code>. This folder is where every track you download will appear, neatly organised by artist and album.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">5</div>
+      <div>
+        <h3>Start qobuzdlx.web</h3>
+        <p>Open the Start menu, type <code>PowerShell</code>, and open it. Then start the app with a single command. The example below uses the standard image name and port, and connects your music folder so downloads land where you want them:</p>
+        <pre><code>docker run -d --name qobuzdlx \
+  -p 8080:8080 \
+  -v C:\Music\Qobuz:/music \
+  qobuzdlx/web:latest</code></pre>
+        <p>Docker downloads the small image, then starts it in the background. The first run takes a minute or two. When it finishes, the app is ready.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">6</div>
+      <div>
+        <h3>Open it in your browser</h3>
+        <p>Open Chrome, Edge or Firefox and go to <code>http://localhost:8080</code>. The qobuzdlx.web page appears. Bookmark it so you can return in one click.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">7</div>
+      <div>
+        <h3>Connect your Qobuz account</h3>
+        <p>On the first visit, the page asks for your Qobuz login. Enter the same e-mail and password you use in the Qobuz app. The details stay on your own machine and are only used to talk to Qobuz.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🚀 Using It Day to Day</h2>
+    <p>Everything happens on one page, and the layout stays the same.</p>
+    <ul>
+      <li><strong>Search.</strong> Type an artist, album or song name in the search box and press Enter.</li>
+      <li><strong>Pick a result.</strong> Click an album or a track to see its details, including the quality that is available to you.</li>
+      <li><strong>Download.</strong> Press the download button. A progress indicator shows what is happening.</li>
+      <li><strong>Find your files.</strong> When it finishes, open the folder you chose earlier. Each album gets its own folder, with numbered tracks, cover art, and tags already filled in.</li>
+      <li><strong>Add to your player.</strong> Point any music player at that folder. Because the files are tagged, the artist, album and artwork all show up correctly.</li>
+    </ul>
+    <p>There is no queue to manage and no settings file to edit. If you download an album twice, the app notices and does not create duplicates.</p>
+  </section>
+
+  <section>
+    <h2>🛠️ If Something Does Not Work</h2>
+    <h3>The page will not open</h3>
+    <p>Docker Desktop must be running before the app can answer. Look for the whale icon near your clock. If it is not there, start Docker Desktop from the Start menu, wait for it to report that it is running, and reload the page.</p>
+    <h3>The port is already in use</h3>
+    <p>Another program on your computer may already use port 8080. Change the number on the left side of the command to something free, such as <code>-p 8090:8080</code>, then open <code>http://localhost:8090</code> instead.</p>
+    <h3>My login is rejected</h3>
+    <p>Check that you can sign in on the Qobuz website with the same details. A subscription is required for downloads. If the password was recently changed, enter the new one on the setup page.</p>
+    <h3>Downloads do not appear</h3>
+    <p>Confirm that the folder you mapped actually exists on your computer and that the path in the command matches it exactly. On Windows, backslashes matter.</p>
+    <h3>I want to start over</h3>
+    <p>Stop and remove the container with <code>docker rm -f qobuzdlx</code>, then run the start command again. Your downloaded music stays in your folder and is never touched.</p>
+  </section>
+
+  <section>
+    <h2>🔄 Keeping It Up to Date</h2>
+    <p>New versions bring small fixes and improvements. Updating takes under a minute: return to the download page, note the newest release, then pull the fresh image and recreate the container with the same command you used the first time. Your music folder and your settings remain exactly as they were.</p>
+    <p>The download page always shows the current version at the top, so it is the only place you need to check.</p>
+  </section>
+
+  <section>
+    <h2>❓ Common Questions</h2>
+    <h3>Do I need to keep my computer on?</h3>
+    <p>Only while you are downloading. Searching and downloading happen on your machine, so the app must be running. Once the files are saved, they are yours and need nothing else.</p>
+    <h3>Can I use it on more than one computer?</h3>
+    <p>Yes. Install Docker Desktop on each computer and run the same container. Each one keeps its own music folder.</p>
+    <h3>Will it work on a Raspberry Pi or a NAS?</h3>
+    <p>Yes. The image is built for both Intel/AMD and ARM, so small home servers work just as well as a desktop. You would then open the page from any browser on your home network.</p>
+    <h3>Where exactly is my music stored?</h3>
+    <p>In the folder you mapped in step five. That is the only place files are written. Nothing is uploaded anywhere else.</p>
+    <h3>Is this a replacement for my Qobuz subscription?</h3>
+    <p>No. It works alongside your subscription and only downloads music your subscription already allows you to access.</p>
+  </section>
+
+  <section>
+    <h2>📦 What Is Inside</h2>
+    <p>For the curious, and for anyone who likes to know what they are running: qobuzdlx.web is written in Rust for the server side and SvelteKit for the interface. The two are bundled into a single compact Docker image, which is why installation is one command rather than a list of dependencies.</p>
+    <p>The project is open source and self-hosted by design. There is no central account, no telemetry, and no cloud storage. Your searches, your credentials and your music stay on hardware you control.</p>
+  </section>
+
+  <section>
+    <h2>📥 Ready to Start?</h2>
+    <p>Visit the download page, grab the latest release, and follow the seven steps above. In a few minutes you will have a searchable Qobuz interface of your own and a growing library of tagged, high-quality music sitting safely on your disk.</p>
+    <div class="cta">
+      <p><strong>Visit this link to download the application.</strong></p>
+      <a class="btn" href="https://github.com/Furkanpesen-wq/qobuzdlx.web/releases">⬇️ Download qobuzdlx.web</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>qobuzdlx.web - self-hosted music downloading for your own Qobuz subscription. Built with Rust, SvelteKit and Docker.</p>
+    <p><a href="https://github.com/Furkanpesen-wq/qobuzdlx.web/releases">Releases and downloads</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
